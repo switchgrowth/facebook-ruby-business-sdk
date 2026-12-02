@@ -20,9 +20,5 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge : do |edge|
-      edge.put 'ProductCatalogProfessionalServicesItemPut'
-    end
-
   end
 end

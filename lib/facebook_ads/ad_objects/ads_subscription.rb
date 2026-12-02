@@ -20,10 +20,6 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :subscriptions&#x2F;{Dynamic} do |edge|
-      edge.delete 'AdsSubscriptionDelete'
-    end
-
     has_edge :subscriptions do |edge|
       edge.get 'AdsSubscriptionGet' do |api|
         api.has_param :after, 'string'

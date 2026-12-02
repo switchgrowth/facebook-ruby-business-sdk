@@ -20,13 +20,19 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge : do |edge|
+    has_edge :gengetadappealbulkeligibility do |edge|
       edge.get 'IntegrityAppealGetAdAppealBulkEligibility' do |api|
         api.has_param :ad_ids, { list: 'int' }
       end
+    end
+
+    has_edge :gengetadappealbulkstatus do |edge|
       edge.get 'IntegrityAppealGetAdAppealBulkStatus' do |api|
         api.has_param :ad_ids, { list: 'int' }
       end
+    end
+
+    has_edge :genpostadappealbulk do |edge|
       edge.post 'IntegrityAppealPostAdAppealBulk'
     end
 
