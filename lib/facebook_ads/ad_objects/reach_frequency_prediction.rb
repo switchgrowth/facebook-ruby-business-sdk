@@ -47,6 +47,13 @@ module FacebookAds
       "SPORTS",
     ]
 
+    PRODUCT_TYPE = [
+      "ADS_BURST",
+      "ADS_SUPER_BURST",
+      "REELS_TRENDING_ADS",
+      "STANDARD",
+    ]
+
 
     field :account_id, 'int'
     field :activity_status, 'ReachFrequencyActivity'
@@ -60,6 +67,7 @@ module FacebookAds
     field :campaign_id, 'string'
     field :campaign_time_start, 'datetime'
     field :campaign_time_stop, 'datetime'
+    field :cpm, 'int'
     field :currency, 'string'
     field :curve_budget_reach, 'ReachFrequencyEstimatesCurve'
     field :curve_reach, { list: 'int' }
@@ -122,10 +130,12 @@ module FacebookAds
     field :plan_type, 'string'
     field :prediction_mode, 'int'
     field :prediction_progress, 'int'
+    field :product_type, 'string'
     field :reference_id, 'string'
     field :reservation_status, 'int'
     field :start_time, 'datetime'
     field :status, 'int'
+    field :status_message, 'string'
     field :story_event_type, 'int'
     field :target_cpm, 'int'
     field :target_frequency, 'int'

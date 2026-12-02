@@ -84,13 +84,30 @@ module FacebookAds
       "C2PA",
       "C2PA_METADATA_EDITED",
       "EXPLICIT",
+      "EXPLICIT_AI_CUT",
+      "EXPLICIT_AI_EDIT",
+      "EXPLICIT_AI_EDIT_PRESETS_SHEET",
+      "EXPLICIT_AI_EXPANDER",
+      "EXPLICIT_AI_REWRITE_WITH_META_AI_INTENT",
+      "EXPLICIT_AI_TRANSITION",
+      "EXPLICIT_AI_V2V_RESTYLE",
       "EXPLICIT_ANIMATE",
+      "EXPLICIT_CLIPGEN",
+      "EXPLICIT_CUTOUT",
+      "EXPLICIT_DROP_IN",
+      "EXPLICIT_FACE_SWAP",
       "EXPLICIT_IMAGINE",
       "EXPLICIT_IMAGINE_ME",
+      "EXPLICIT_MAGIC_CUT",
       "EXPLICIT_RESTYLE",
+      "EXPLICIT_RESTYLE_EFFECTS_MERGE",
+      "EXPLICIT_SUBJECT_EFFECT",
+      "EXPLICIT_WARDROBE",
       "INVISIBLE_WATERMARK",
       "IPTC",
       "IPTC_METADATA_EDITED",
+      "NONE",
+      "PAIGM_CLASSIFIER",
     ]
 
     PICKUP_OPTIONS = [
@@ -109,11 +126,9 @@ module FacebookAds
     PERMITTED_TASKS = [
       "ADVERTISE",
       "ANALYZE",
-      "CASHIER_ROLE",
       "CREATE_CONTENT",
       "GLOBAL_STRUCTURE_MANAGEMENT",
       "MANAGE",
-      "MANAGE_JOBS",
       "MANAGE_LEADS",
       "MESSAGING",
       "MODERATE",
@@ -123,6 +138,8 @@ module FacebookAds
       "PROFILE_PLUS_ADVERTISE",
       "PROFILE_PLUS_ANALYZE",
       "PROFILE_PLUS_CREATE_CONTENT",
+      "PROFILE_PLUS_CREATIVE_MANAGEMENT",
+      "PROFILE_PLUS_CREATOR_MANAGEMENT",
       "PROFILE_PLUS_FACEBOOK_ACCESS",
       "PROFILE_PLUS_FULL_CONTROL",
       "PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT",
@@ -139,11 +156,9 @@ module FacebookAds
     TASKS = [
       "ADVERTISE",
       "ANALYZE",
-      "CASHIER_ROLE",
       "CREATE_CONTENT",
       "GLOBAL_STRUCTURE_MANAGEMENT",
       "MANAGE",
-      "MANAGE_JOBS",
       "MANAGE_LEADS",
       "MESSAGING",
       "MODERATE",
@@ -153,6 +168,8 @@ module FacebookAds
       "PROFILE_PLUS_ADVERTISE",
       "PROFILE_PLUS_ANALYZE",
       "PROFILE_PLUS_CREATE_CONTENT",
+      "PROFILE_PLUS_CREATIVE_MANAGEMENT",
+      "PROFILE_PLUS_CREATOR_MANAGEMENT",
       "PROFILE_PLUS_FACEBOOK_ACCESS",
       "PROFILE_PLUS_FULL_CONTROL",
       "PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT",
@@ -164,54 +181,6 @@ module FacebookAds
       "PROFILE_PLUS_REVENUE",
       "READ_PAGE_MAILBOXES",
       "VIEW_MONETIZATION_INSIGHTS",
-    ]
-
-    BACKDATED_TIME_GRANULARITY = [
-      "day",
-      "hour",
-      "min",
-      "month",
-      "none",
-      "year",
-    ]
-
-    FORMATTING = [
-      "MARKDOWN",
-      "PLAINTEXT",
-    ]
-
-    PLACE_ATTACHMENT_SETTING = [
-      "1",
-      "2",
-    ]
-
-    POST_SURFACES_BLACKLIST = [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-    ]
-
-    POSTING_TO_REDSPACE = [
-      "disabled",
-      "enabled",
-    ]
-
-    TARGET_SURFACE = [
-      "STORY",
-      "TIMELINE",
-    ]
-
-    UNPUBLISHED_CONTENT_TYPE = [
-      "ADS_POST",
-      "DRAFT",
-      "INLINE_CREATED",
-      "PUBLISHED",
-      "PUBLISH_PENDING",
-      "REVIEWABLE_BRANDED_CONTENT",
-      "SCHEDULED",
-      "SCHEDULED_RECURRING",
     ]
 
     RECOMMENDATION_ACTION = [
@@ -266,14 +235,6 @@ module FacebookAds
       "MESSENGER",
     ]
 
-    ACTIONS = [
-      "BAN_USER",
-      "BLOCK_USER",
-      "MOVE_TO_SPAM",
-      "UNBAN_USER",
-      "UNBLOCK_USER",
-    ]
-
     MODEL = [
       "ARABIC",
       "CHINESE",
@@ -306,6 +267,8 @@ module FacebookAds
 
     SUBSCRIBED_FIELDS = [
       "affiliation",
+      "agent_messages",
+      "agent_questions",
       "attire",
       "awards",
       "bio",
@@ -514,6 +477,7 @@ module FacebookAds
     field :offer_eligible, 'bool'
     field :overall_star_rating, 'double'
     field :owner_business, 'Business'
+    field :page_backed_threads_account_id, 'string'
     field :page_token, 'string'
     field :parent_page, 'Page'
     field :parking, 'PageParking'
@@ -647,7 +611,7 @@ module FacebookAds
     end
 
     has_edge :business_messaging_feature_status do |edge|
-      edge.post 'Page' do |api|
+      edge.post do |api|
         api.has_param :features, { list: 'hash' }
       end
     end
@@ -763,6 +727,8 @@ module FacebookAds
         api.has_param :folder, 'string'
         api.has_param :platform, { enum: -> { UnifiedThread::PLATFORM }}
         api.has_param :tags, { list: 'string' }
+        api.has_param :updated_after_ms, 'int'
+        api.has_param :updated_before_ms, 'int'
         api.has_param :user_id, 'string'
       end
     end
@@ -843,7 +809,7 @@ module FacebookAds
         api.has_param :show_expired, 'bool'
         api.has_param :with, { enum: -> { PagePost::WITH }}
       end
-      edge.post 'Page' do |api|
+      edge.post do |api|
         api.has_param :actions, 'object'
         api.has_param :album_id, 'string'
         api.has_param :android_key_hash, 'string'
@@ -855,7 +821,7 @@ module FacebookAds
         api.has_param :attached_media, { list: 'object' }
         api.has_param :audience_exp, 'bool'
         api.has_param :backdated_time, 'datetime'
-        api.has_param :backdated_time_granularity, { enum: -> { Page::BACKDATED_TIME_GRANULARITY }}
+        api.has_param :backdated_time_granularity, { enum: %w{day hour min month none year }}
         api.has_param :breaking_news, 'bool'
         api.has_param :breaking_news_expiration, 'int'
         api.has_param :call_to_action, 'object'
@@ -880,7 +846,7 @@ module FacebookAds
         api.has_param :expanded_height, 'int'
         api.has_param :expanded_width, 'int'
         api.has_param :feed_targeting, 'object'
-        api.has_param :formatting, { enum: -> { Page::FORMATTING }}
+        api.has_param :formatting, { enum: %w{MARKDOWN PLAINTEXT }}
         api.has_param :fun_fact_prompt_id, 'string'
         api.has_param :fun_fact_toastee_id, 'int'
         api.has_param :height, 'int'
@@ -914,11 +880,11 @@ module FacebookAds
         api.has_param :page_recommendation, 'string'
         api.has_param :picture, 'string'
         api.has_param :place, 'object'
-        api.has_param :place_attachment_setting, { enum: -> { Page::PLACE_ATTACHMENT_SETTING }}
+        api.has_param :place_attachment_setting, { enum: %w{1 2 }}
         api.has_param :place_list, 'string'
         api.has_param :place_list_data, { list: 'string' }
-        api.has_param :post_surfaces_blacklist, { list: { enum: -> { Page::POST_SURFACES_BLACKLIST }} }
-        api.has_param :posting_to_redspace, { enum: -> { Page::POSTING_TO_REDSPACE }}
+        api.has_param :post_surfaces_blacklist, { list: { enum: %w{1 2 3 4 5 }} }
+        api.has_param :posting_to_redspace, { enum: %w{disabled enabled }}
         api.has_param :privacy, 'string'
         api.has_param :prompt_id, 'string'
         api.has_param :prompt_tracking_string, 'string'
@@ -936,7 +902,7 @@ module FacebookAds
         api.has_param :sponsor_relationship, 'int'
         api.has_param :suggested_place_id, 'object'
         api.has_param :tags, { list: 'int' }
-        api.has_param :target_surface, { enum: -> { Page::TARGET_SURFACE }}
+        api.has_param :target_surface, { enum: %w{STORY TIMELINE }}
         api.has_param :targeting, 'object'
         api.has_param :text_format_metadata, 'string'
         api.has_param :text_format_preset_id, 'string'
@@ -945,7 +911,7 @@ module FacebookAds
         api.has_param :time_since_original_post, 'int'
         api.has_param :title, 'string'
         api.has_param :tracking_info, 'string'
-        api.has_param :unpublished_content_type, { enum: -> { Page::UNPUBLISHED_CONTENT_TYPE }}
+        api.has_param :unpublished_content_type, { enum: %w{ADS_POST DRAFT INLINE_CREATED PUBLISHED PUBLISH_PENDING REVIEWABLE_BRANDED_CONTENT SCHEDULED SCHEDULED_RECURRING }}
         api.has_param :user_selected_tags, 'bool'
         api.has_param :video_start_time_ms, 'int'
         api.has_param :viewer_coordinates, 'object'
@@ -996,6 +962,7 @@ module FacebookAds
     has_edge :leadgen_forms do |edge|
       edge.get 'LeadgenForm'
       edge.post 'LeadgenForm' do |api|
+        api.has_param :ad_account_id, 'int'
         api.has_param :allow_organic_lead_retrieval, 'bool'
         api.has_param :block_display_for_non_targeted_viewer, 'bool'
         api.has_param :context_card, 'object'
@@ -1003,10 +970,12 @@ module FacebookAds
         api.has_param :custom_disclaimer, 'object'
         api.has_param :follow_up_action_url, 'string'
         api.has_param :is_for_canvas, 'bool'
+        api.has_param :is_lead_capture_ai_agent_enabled, 'bool'
         api.has_param :is_optimized_for_quality, 'bool'
         api.has_param :is_phone_sms_verify_enabled, 'bool'
         api.has_param :locale, { enum: -> { LeadgenForm::LOCALE }}
         api.has_param :name, 'string'
+        api.has_param :phone_otp_verification_type, { enum: -> { LeadgenForm::PHONE_OTP_VERIFICATION_TYPE }}
         api.has_param :privacy_policy, 'object'
         api.has_param :question_page_custom_headline, 'string'
         api.has_param :questions, { list: 'object' }
@@ -1163,7 +1132,7 @@ module FacebookAds
 
     has_edge :messenger_call_settings do |edge|
       edge.get 'MessengerCallSettings'
-      edge.post 'Page' do |api|
+      edge.post 'MessengerCallSettings' do |api|
         api.has_param :audio_enabled, 'bool'
         api.has_param :call_hours, 'hash'
         api.has_param :call_routing, 'hash'
@@ -1210,8 +1179,8 @@ module FacebookAds
     end
 
     has_edge :moderate_conversations do |edge|
-      edge.post 'Page' do |api|
-        api.has_param :actions, { list: { enum: -> { Page::ACTIONS }} }
+      edge.post do |api|
+        api.has_param :actions, { list: { enum: %w{BAN_USER BLOCK_USER MOVE_TO_SPAM UNBAN_USER UNBLOCK_USER }} }
         api.has_param :user_ids, { list: 'hash' }
       end
     end
@@ -1232,6 +1201,11 @@ module FacebookAds
       edge.get 'UserPageOneTimeOptInTokenSettings' do |api|
         api.has_param :custom_audience_ids, { list: 'string' }
         api.has_param :do_not_return_duplicates, 'bool'
+        api.has_param :is_previously_messaged, 'bool'
+        api.has_param :opt_in_source, { list: { enum: -> { UserPageOneTimeOptInTokenSettings::OPT_IN_SOURCE }} }
+        api.has_param :since, 'datetime'
+        api.has_param :subscriber_tag_ids, { list: 'string' }
+        api.has_param :until, 'datetime'
       end
     end
 
@@ -1247,6 +1221,10 @@ module FacebookAds
       edge.post 'IgUser'
     end
 
+    has_edge :page_backed_threads_accounts do |edge|
+      edge.post
+    end
+
     has_edge :page_whatsapp_number_verification do |edge|
       edge.post 'Page' do |api|
         api.has_param :verification_code, 'string'
@@ -1255,7 +1233,7 @@ module FacebookAds
     end
 
     has_edge :pass_thread_control do |edge|
-      edge.post 'Page' do |api|
+      edge.post do |api|
         api.has_param :metadata, 'string'
         api.has_param :recipient, 'object'
         api.has_param :target_app_id, 'string'
@@ -1293,6 +1271,7 @@ module FacebookAds
         api.has_param :backdated_time, 'datetime'
         api.has_param :backdated_time_granularity, { enum: -> { Photo::BACKDATED_TIME_GRANULARITY }}
         api.has_param :caption, 'string'
+        api.has_param :composer_entry_point, 'string'
         api.has_param :composer_session_id, 'string'
         api.has_param :direct_share_status, 'int'
         api.has_param :feed_targeting, 'object'
@@ -1321,7 +1300,6 @@ module FacebookAds
         api.has_param :place, 'object'
         api.has_param :privacy, 'string'
         api.has_param :profile_id, 'int'
-        api.has_param :provenance_info, 'hash'
         api.has_param :proxied_app_id, 'string'
         api.has_param :published, 'bool'
         api.has_param :qn, 'string'
@@ -1407,7 +1385,7 @@ module FacebookAds
     end
 
     has_edge :release_thread_control do |edge|
-      edge.post 'Page' do |api|
+      edge.post do |api|
         api.has_param :recipient, 'object'
       end
     end
@@ -1430,14 +1408,17 @@ module FacebookAds
       edge.get 'RtbDynamicPost'
     end
 
-    has_edge :scheduled_posts do |edge|
-      edge.get 'PagePost'
+    has_edge :scheduled_live_video do |edge|
+      edge.post do |api|
+        api.has_param :end_time, 'int'
+        api.has_param :start_time, 'int'
+        api.has_param :state, { enum: %w{DRAFT PUBLISHED }}
+        api.has_param :video, 'string'
+      end
     end
 
-    has_edge :secondary_receivers do |edge|
-      edge.get 'Application' do |api|
-        api.has_param :platform, { enum: -> { Application::PLATFORM }}
-      end
+    has_edge :scheduled_posts do |edge|
+      edge.get 'PagePost'
     end
 
     has_edge :settings do |edge|
@@ -1507,6 +1488,8 @@ module FacebookAds
         api.has_param :folder, 'string'
         api.has_param :platform, { enum: -> { UnifiedThread::PLATFORM }}
         api.has_param :tags, { list: 'string' }
+        api.has_param :updated_after_ms, 'int'
+        api.has_param :updated_before_ms, 'int'
         api.has_param :user_id, 'string'
       end
     end
@@ -1558,6 +1541,7 @@ module FacebookAds
       edge.post 'AdVideo' do |api|
         api.has_param :description, 'string'
         api.has_param :feed_targeting, 'object'
+        api.has_param :is_ai_generated, 'bool'
         api.has_param :place, 'string'
         api.has_param :scheduled_publish_time, 'datetime'
         api.has_param :targeting, 'object'
@@ -1572,6 +1556,7 @@ module FacebookAds
       edge.post do |api|
         api.has_param :description, 'string'
         api.has_param :feed_targeting, 'object'
+        api.has_param :is_ai_generated, 'bool'
         api.has_param :place, 'string'
         api.has_param :scheduled_publish_time, 'datetime'
         api.has_param :targeting, 'object'
@@ -1627,6 +1612,7 @@ module FacebookAds
         api.has_param :initial_heading, 'int'
         api.has_param :initial_pitch, 'int'
         api.has_param :instant_game_entry_point_data, 'string'
+        api.has_param :is_ai_generated, 'bool'
         api.has_param :is_boost_intended, 'bool'
         api.has_param :is_explicit_share, 'bool'
         api.has_param :is_group_linking_post, 'bool'
@@ -1651,6 +1637,7 @@ module FacebookAds
         api.has_param :replace_video_id, 'string'
         api.has_param :scheduled_publish_time, 'int'
         api.has_param :secret, 'bool'
+        api.has_param :selected_audio_spec, 'hash'
         api.has_param :slideshow_spec, 'hash'
         api.has_param :social_actions, 'bool'
         api.has_param :source, 'string'

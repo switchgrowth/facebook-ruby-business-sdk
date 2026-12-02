@@ -15,7 +15,7 @@ module FacebookAds
 
   class ProductCatalogMediaTitlesPost < AdObject
 
-    field :id, 'string'
+    field :id, 'int'
     has_no_get
     has_no_post
     has_no_delete

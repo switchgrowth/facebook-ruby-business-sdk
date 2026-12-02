@@ -20,10 +20,8 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :genget do |edge|
-      edge.get 'AdCampaignGroupGet' do |api|
-        api.has_param :fields, 'string'
-      end
+    has_edge :gendelete do |edge|
+      edge.delete 'AdCampaignGroupDelete'
     end
 
   end

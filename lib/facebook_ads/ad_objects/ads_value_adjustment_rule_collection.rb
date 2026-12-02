@@ -14,6 +14,23 @@ module FacebookAds
   # pull request for this class.
 
   class AdsValueAdjustmentRuleCollection < AdObject
+    ENTRY_POINT = [
+      "ADVERTISING_SETTINGS",
+      "L2_AUDIENCE",
+      "L2_CONVERSION_LOCATION",
+      "L2_GLOBAL",
+      "L2_NCA_GOAL",
+      "L2_PLACEMENT",
+    ]
+
+    ORIGIN = [
+      "ADVANTAGE_AUDIENCE_GUIDANCE_SUGGESTED",
+      "ADVERTISER_CREATED",
+      "PLACEMENT_GUIDANCE_SUGGESTED",
+      "PLACEMENT_PERSONALIZED_SUGGESTED",
+      "TRANSLATED_FROM_BID_MULTIPLIERS",
+    ]
+
     PRODUCT_TYPE = [
       "AUDIENCE",
       "LEADGEN_ADS",
@@ -33,11 +50,15 @@ module FacebookAds
     field :name, 'string'
     field :product_type, 'string'
     field :status, 'string'
+    field :entry_point, { enum: -> { ENTRY_POINT }}
+    field :origin, { enum: -> { ORIGIN }}
     field :rules, { list: 'hash' }
     has_no_delete
 
-    has_edge :delete_rule_set do |edge|
-      edge.post 'AdsValueAdjustmentRuleCollection'
+    has_edge :deleteruleset do |edge|
+      edge.post 'AdsValueAdjustmentRuleCollection' do |api|
+        api.has_param :status, { enum: -> { AdsValueAdjustmentRuleCollection::STATUS }}
+      end
     end
 
     has_edge :rules do |edge|
