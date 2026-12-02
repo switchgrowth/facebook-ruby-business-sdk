@@ -46,6 +46,8 @@ module FacebookAds
         api.has_param :folder, 'string'
         api.has_param :platform, { enum: -> { UnifiedThread::PLATFORM }}
         api.has_param :tags, { list: 'string' }
+        api.has_param :updated_after_ms, 'int'
+        api.has_param :updated_before_ms, 'int'
         api.has_param :user_id, 'string'
       end
     end
@@ -73,12 +75,14 @@ module FacebookAds
       end
       edge.post do |api|
         api.has_param :alt_text, 'string'
+        api.has_param :audio_configuration, 'string'
         api.has_param :audio_name, 'string'
         api.has_param :caption, 'string'
         api.has_param :children, { list: 'string' }
         api.has_param :collaborators, { list: 'string' }
         api.has_param :cover_url, 'string'
         api.has_param :image_url, 'string'
+        api.has_param :is_ai_generated, 'bool'
         api.has_param :is_carousel_item, 'bool'
         api.has_param :location_id, 'string'
         api.has_param :media_type, 'string'
@@ -137,6 +141,20 @@ module FacebookAds
       end
     end
 
+    has_edge :passthreadcontrol do |edge|
+      edge.post do |api|
+        api.has_param :metadata, 'string'
+        api.has_param :recipient, 'object'
+        api.has_param :target_app_id, 'string'
+      end
+    end
+
+    has_edge :releasethreadcontrol do |edge|
+      edge.post do |api|
+        api.has_param :recipient, 'object'
+      end
+    end
+
     has_edge :stories do |edge|
       edge.get
     end
@@ -145,12 +163,16 @@ module FacebookAds
       edge.delete
       edge.get
       edge.post do |api|
-        api.has_param :subscribed_fields, { list: { enum: %w{comment_poll_response comments creator_marketplace_invited_creator_onboarding creator_marketplace_projects delta follow live_comments mentions message_edit message_reactions messages messaging_handover messaging_optins messaging_postbacks messaging_referral messaging_seen onboarding_welcome_message_series share_to_story standby story_insights story_poll_response story_reactions }} }
+        api.has_param :subscribed_fields, { list: { enum: %w{agent_messages comment_poll_response comments creator_marketplace_invited_creator_onboarding creator_marketplace_projects delta follow live_comments mentions message_edit message_reactions messages messaging_handover messaging_optins messaging_postbacks messaging_referral messaging_seen onboarding_welcome_message_series share_to_story standby story_insights story_poll_response story_reactions }} }
       end
     end
 
     has_edge :tags do |edge|
-      edge.get
+      edge.get do |api|
+        api.has_param :media_type, 'string'
+        api.has_param :posted_after, 'string'
+        api.has_param :posted_before, 'string'
+      end
     end
 
     has_edge :welcome_message_flows do |edge|

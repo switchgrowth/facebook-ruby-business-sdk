@@ -22,7 +22,6 @@ module FacebookAds
 
     field :checkout_config, 'string'
     field :contact_email, 'string'
-    field :cta, 'string'
     field :display_name, 'string'
     field :facebook_channel, 'object'
     field :id, 'string'
@@ -53,29 +52,12 @@ module FacebookAds
       end
     end
 
-    has_edge :commerce_transactions do |edge|
-      edge.get 'CommerceOrderTransactionDetail' do |api|
-        api.has_param :end_time, 'datetime'
-        api.has_param :payout_reference_id, 'string'
-        api.has_param :start_time, 'datetime'
-      end
-    end
-
     has_edge :order_management_apps do |edge|
       edge.get 'Application'
     end
 
     has_edge :product_catalogs do |edge|
       edge.get 'ProductCatalog'
-    end
-
-    has_edge :returns do |edge|
-      edge.get do |api|
-        api.has_param :end_time_created, 'datetime'
-        api.has_param :merchant_return_id, 'string'
-        api.has_param :start_time_created, 'datetime'
-        api.has_param :statuses, { list: { enum: %w{APPROVED DISAPPROVED MERCHANT_MARKED_COMPLETED REFUNDED REQUESTED }} }
-      end
     end
 
     has_edge :setup_status do |edge|
@@ -95,10 +77,6 @@ module FacebookAds
 
     has_edge :shops do |edge|
       edge.get 'Shop'
-    end
-
-    has_edge :tax_settings do |edge|
-      edge.get
     end
 
   end

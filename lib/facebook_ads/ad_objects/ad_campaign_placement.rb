@@ -16,23 +16,8 @@ module FacebookAds
   class AdCampaignPlacement < AdObject
 
     field :id, 'string'
-    has_no_get
     has_no_post
     has_no_delete
-
-    has_edge :genget do |edge|
-      edge.get 'AdCampaignPlacementGet' do |api|
-        api.has_param :account_id, 'string'
-        api.has_param :billing_event, 'string'
-        api.has_param :buying_type, 'string'
-        api.has_param :destination_type, 'string'
-        api.has_param :has_dynamic_creative, 'bool'
-        api.has_param :metadata, 'bool'
-        api.has_param :objective, 'string'
-        api.has_param :optimization_goal, 'string'
-        api.has_param :promoted_object, 'string'
-      end
-    end
 
   end
 end

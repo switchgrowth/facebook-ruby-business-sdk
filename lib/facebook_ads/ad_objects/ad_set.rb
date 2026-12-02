@@ -70,6 +70,7 @@ module FacebookAds
       "LINK_CLICKS",
       "MEANINGFUL_CALL_ATTEMPT",
       "MESSAGING_APPOINTMENT_CONVERSION",
+      "MESSAGING_DEEP_CONVERSATION_AND_FOLLOW",
       "MESSAGING_PURCHASE_CONVERSION",
       "NONE",
       "OFFSITE_CONVERSIONS",
@@ -94,22 +95,6 @@ module FacebookAds
       "PAUSED",
     ]
 
-    AUTOMATIC_MANUAL_STATE = [
-      "AUTOMATIC",
-      "MANUAL",
-      "UNSET",
-    ]
-
-    BUDGET_SOURCE = [
-      "NONE",
-      "RMN",
-    ]
-
-    CREATIVE_SEQUENCE_REPETITION_PATTERN = [
-      "FULL_SEQUENCE",
-      "LAST_AD",
-    ]
-
     DATE_PRESET = [
       "DATA_MAXIMUM",
       "LAST_14D",
@@ -131,6 +116,22 @@ module FacebookAds
       "THIS_YEAR",
       "TODAY",
       "YESTERDAY",
+    ]
+
+    OPERATOR = [
+      "ALL",
+      "ANY",
+    ]
+
+    AUTOMATIC_MANUAL_STATE = [
+      "AUTOMATIC",
+      "MANUAL",
+      "UNSET",
+    ]
+
+    CREATIVE_SEQUENCE_REPETITION_PATTERN = [
+      "FULL_SEQUENCE",
+      "LAST_AD",
     ]
 
     DESTINATION_TYPE = [
@@ -207,6 +208,18 @@ module FacebookAds
       "12",
       "13",
       "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "24",
+      "25",
+      "26",
+      "27",
     ]
 
     TUNE_FOR_CATEGORY = [
@@ -219,11 +232,6 @@ module FacebookAds
       "ONLINE_GAMBLING_AND_GAMING",
     ]
 
-    OPERATOR = [
-      "ALL",
-      "ANY",
-    ]
-
     STATUS_OPTION = [
       "ACTIVE",
       "INHERITED_FROM_SOURCE",
@@ -232,6 +240,7 @@ module FacebookAds
 
 
     field :account_id, 'string'
+    field :ad_set_goal, 'AdCampaignGoal'
     field :adlabels, { list: 'AdLabel' }
     field :adset_schedule, { list: 'DayPart' }
     field :anchor_event_attribution_window_days, 'int'
@@ -272,14 +281,18 @@ module FacebookAds
     field :instagram_user_id, 'string'
     field :is_ba_skip_delayed_eligible, 'bool'
     field :is_budget_schedule_enabled, 'bool'
+    field :is_dc_follow_optimized, 'bool'
     field :is_dynamic_creative, 'bool'
     field :is_incremental_attribution_enabled, 'bool'
+    field :is_organic_ad_joint_optimized, 'bool'
+    field :is_sequenced_conversion_creation, 'bool'
     field :issues_info, { list: 'AdCampaignIssuesInfo' }
     field :learning_stage_info, 'AdCampaignLearningStageInfo'
     field :lifetime_budget, 'string'
     field :lifetime_imps, 'int'
     field :lifetime_min_spend_target, 'string'
     field :lifetime_spend_cap, 'string'
+    field :live_video_ad_campaign_config, 'LiveVideoAdCampaignConfig'
     field :low_creative_reach, { list: 'string' }
     field :max_budget_spend_percentage, 'string'
     field :min_budget_spend_percentage, 'string'
@@ -295,6 +308,7 @@ module FacebookAds
     field :recurring_budget_semantics, 'bool'
     field :regional_regulated_categories, { list: 'string' }
     field :regional_regulation_identities, 'RegionalRegulationIdentities'
+    field :relative_value, 'string'
     field :review_feedback, 'string'
     field :rf_prediction_id, 'string'
     field :source_adset, 'AdSet'
@@ -311,20 +325,6 @@ module FacebookAds
     field :use_new_app_click, 'bool'
     field :value_rule_set_id, 'string'
     field :value_rules_applied, 'bool'
-    field :budget_schedule_specs, { list: 'object' }
-    field :budget_source, { enum: -> { BUDGET_SOURCE }}
-    field :budget_split_set_id, 'string'
-    field :campaign_spec, 'object'
-    field :daily_imps, 'int'
-    field :date_format, 'string'
-    field :execution_options, { list: { enum: -> { EXECUTION_OPTIONS }} }
-    field :is_sac_cfca_terms_certified, 'bool'
-    field :line_number, 'int'
-    field :rb_prediction_id, 'string'
-    field :time_start, 'datetime'
-    field :time_stop, 'datetime'
-    field :topline_id, 'string'
-    field :tune_for_category, { enum: -> { TUNE_FOR_CATEGORY }}
 
     has_edge :activities do |edge|
       edge.get 'AdActivity' do |api|
@@ -423,6 +423,7 @@ module FacebookAds
         api.has_param :action_breakdowns, { list: { enum: -> { AdsInsights::ACTION_BREAKDOWNS }} }
         api.has_param :action_report_time, { enum: -> { AdsInsights::ACTION_REPORT_TIME }}
         api.has_param :breakdowns, { list: { enum: -> { AdsInsights::BREAKDOWNS }} }
+        api.has_param :cpas_only, 'string'
         api.has_param :date_preset, { enum: -> { AdsInsights::DATE_PRESET }}
         api.has_param :default_summary, 'bool'
         api.has_param :export_columns, { list: 'string' }
@@ -448,6 +449,7 @@ module FacebookAds
         api.has_param :action_breakdowns, { list: { enum: -> { AdsInsights::ACTION_BREAKDOWNS }} }
         api.has_param :action_report_time, { enum: -> { AdsInsights::ACTION_REPORT_TIME }}
         api.has_param :breakdowns, { list: { enum: -> { AdsInsights::BREAKDOWNS }} }
+        api.has_param :cpas_only, 'string'
         api.has_param :date_preset, { enum: -> { AdsInsights::DATE_PRESET }}
         api.has_param :default_summary, 'bool'
         api.has_param :export_columns, { list: 'string' }

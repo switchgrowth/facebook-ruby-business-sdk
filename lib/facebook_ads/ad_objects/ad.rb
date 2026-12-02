@@ -111,6 +111,8 @@ module FacebookAds
     field :created_time, 'datetime'
     field :creative, 'AdCreative'
     field :creative_asset_groups_spec, 'AdCreativeAssetGroupsSpec'
+    field :creative_audience_pairing_persona, 'CreativeAudiencePairingPersona'
+    field :creative_automation_spec, 'AdCreativeAutomationSpec'
     field :demolink_hash, 'string'
     field :display_sequence, 'int'
     field :effective_status, { enum: -> { EFFECTIVE_STATUS }}
@@ -134,6 +136,7 @@ module FacebookAds
     field :updated_time, 'datetime'
     field :adset_spec, 'AdSet'
     field :audience_id, 'string'
+    field :dataset_split_specs, { list: 'hash' }
     field :date_format, 'string'
     field :draft_adgroup_id, 'string'
     field :execution_options, { list: { enum: -> { EXECUTION_OPTIONS }} }
@@ -177,6 +180,7 @@ module FacebookAds
         api.has_param :action_breakdowns, { list: { enum: -> { AdsInsights::ACTION_BREAKDOWNS }} }
         api.has_param :action_report_time, { enum: -> { AdsInsights::ACTION_REPORT_TIME }}
         api.has_param :breakdowns, { list: { enum: -> { AdsInsights::BREAKDOWNS }} }
+        api.has_param :cpas_only, 'string'
         api.has_param :date_preset, { enum: -> { AdsInsights::DATE_PRESET }}
         api.has_param :default_summary, 'bool'
         api.has_param :export_columns, { list: 'string' }
@@ -202,6 +206,7 @@ module FacebookAds
         api.has_param :action_breakdowns, { list: { enum: -> { AdsInsights::ACTION_BREAKDOWNS }} }
         api.has_param :action_report_time, { enum: -> { AdsInsights::ACTION_REPORT_TIME }}
         api.has_param :breakdowns, { list: { enum: -> { AdsInsights::BREAKDOWNS }} }
+        api.has_param :cpas_only, 'string'
         api.has_param :date_preset, { enum: -> { AdsInsights::DATE_PRESET }}
         api.has_param :default_summary, 'bool'
         api.has_param :export_columns, { list: 'string' }
