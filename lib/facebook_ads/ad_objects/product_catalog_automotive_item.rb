@@ -16,15 +16,8 @@ module FacebookAds
   class ProductCatalogAutomotiveItem < AdObject
 
     field :id, 'string'
-    has_no_get
     has_no_post
     has_no_delete
-
-    has_edge :genget do |edge|
-      edge.get 'ProductCatalogAutomotiveItemGet' do |api|
-        api.has_param :display_format, { enum: -> { ProductCatalogAutomotiveItemGet::DISPLAY_FORMAT }}
-      end
-    end
 
   end
 end

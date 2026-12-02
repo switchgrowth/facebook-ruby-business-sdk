@@ -18,11 +18,6 @@ module FacebookAds
     field :id, 'string'
     has_no_get
     has_no_post
-    has_no_delete
-
-    has_edge :gendelete do |edge|
-      edge.delete 'ProductCatalogActivitiesItemDelete'
-    end
 
   end
 end
