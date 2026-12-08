@@ -31,4 +31,17 @@ RSpec.describe 'Requests on the node itself' do
 
     expect(requests).to eq([[:post, '123']])
   end
+
+  # Python names these node operations `gendelete`, `genget` and so on, so a
+  # regen can bring them back as edges. Such an edge parses and loads, so the
+  # constants spec does not catch it.
+  it 'names no edge after a node-level operation' do
+    FacebookAds.constants(false).each { |name| FacebookAds.const_get(name) }
+
+    edges = ObjectSpace.each_object(Class)
+      .select { |klass| klass < FacebookAds::AdObject }
+      .flat_map { |klass| (klass.edge_classes || {}).keys.map { |edge| "#{klass}##{edge}" } }
+
+    expect(edges.grep(/#gen(get|post|delete|put|head)\z/)).to be_empty
+  end
 end
