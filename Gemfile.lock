@@ -4,7 +4,7 @@ PATH
     facebookbusiness (27.0.0)
       base64 (~> 0.2)
       bigdecimal (~> 3.1)
-      capi_param_builder_ruby (~> 1.3)
+      capi_param_builder_ruby (~> 1.3.0)
       cgi (~> 0.4)
       concurrent-ruby (~> 1.1)
       countries (>= 3, < 7)

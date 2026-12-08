@@ -36,7 +36,7 @@ Gem::Specification.new do |s|
 
   s.add_dependency 'base64', '~> 0.2'
   s.add_dependency 'bigdecimal', '~> 3.1'
-  s.add_dependency 'capi_param_builder_ruby', '~> 1.3'
+  s.add_dependency 'capi_param_builder_ruby', '~> 1.3.0'
   s.add_dependency 'cgi', '~> 0.4'
   s.add_dependency 'concurrent-ruby', '~> 1.1'
   s.add_dependency 'faraday', '~> 2.6'
