@@ -32,6 +32,7 @@ module FacebookAds
       "LINK_CLICKS",
       "MEANINGFUL_CALL_ATTEMPT",
       "MESSAGING_APPOINTMENT_CONVERSION",
+      "MESSAGING_DEEP_CONVERSATION_AND_FOLLOW",
       "MESSAGING_PURCHASE_CONVERSION",
       "NONE",
       "OFFSITE_CONVERSIONS",
@@ -50,8 +51,6 @@ module FacebookAds
     ]
 
 
-    field :daily_outcomes_curve, { list: 'OutcomePredictionPoint' }
-    field :estimate_dau, 'int'
     field :estimate_mau_lower_bound, 'int'
     field :estimate_mau_upper_bound, 'int'
     field :estimate_ready, 'bool'

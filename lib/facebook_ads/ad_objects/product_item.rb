@@ -28,6 +28,7 @@ module FacebookAds
       "available for order",
       "discontinued",
       "in stock",
+      "mark_as_expired",
       "mark_as_sold",
       "out of stock",
       "pending",
@@ -329,6 +330,7 @@ module FacebookAds
       "BIZ_MSG_GEN_AI_POLICY_VIOLATED",
       "CANNOT_EDIT_SUBSCRIPTION_PRODUCTS",
       "CATALOG_NOT_CONNECTED_TO_EVENT_SOURCE",
+      "CATALOG_NOT_ONBOARDED_FOR_AI_COMMERCE",
       "CHECKOUT_DISABLED_BY_USER",
       "COMMERCE_ACCOUNT_LEGAL_ADDRESS_INVALID",
       "COMMERCE_ACCOUNT_NOT_LEGALLY_COMPLIANT",
@@ -343,6 +345,8 @@ module FacebookAds
       "EMPTY_BRAND",
       "EMPTY_CONDITION",
       "EMPTY_DESCRIPTION",
+      "EMPTY_GPC_AND_FPC",
+      "EMPTY_GTIN_AND_MPN",
       "EMPTY_IMAGE_URL",
       "EMPTY_PRICE",
       "EMPTY_PRODUCT_URL",
@@ -394,13 +398,19 @@ module FacebookAds
       "INVENTORY_ZERO_AVAILABILITY_IN_STOCK",
       "IN_ANOTHER_PRODUCT_LAUNCH",
       "ITEM_GROUP_NOT_SPECIFIED",
+      "ITEM_INVALID_FEATURE",
+      "ITEM_NOT_APPROVED",
+      "ITEM_NOT_NATIVE_COMMERCE",
       "ITEM_NOT_SHIPPABLE_FOR_SCA_SHOP",
       "ITEM_OVERRIDE_EMPTY_AVAILABILITY",
       "ITEM_OVERRIDE_EMPTY_PRICE",
       "ITEM_OVERRIDE_NOT_VISIBLE",
       "ITEM_PRICE_NOT_POSITIVE",
       "ITEM_STALE_OUT_OF_STOCK",
+      "ITEM_SUPPRESSED_CHECKOUT_ERROR",
+      "ITEM_WITHOUT_VIDEO",
       "MARKETPLACE_DISABLED_BY_USER",
+      "MARKETPLACE_NOT_SHIPPED_ITEM",
       "MARKETPLACE_PARTNER_AUCTION_NO_BID_CLOSE_TIME",
       "MARKETPLACE_PARTNER_CURRENCY_NOT_VALID",
       "MARKETPLACE_PARTNER_DISTRIBUTION_DISABLED",
@@ -414,6 +424,10 @@ module FacebookAds
       "MARKETPLACE_PARTNER_RULE_LISTING_LIMIT_EXCEEDED",
       "MARKETPLACE_PARTNER_SELLER_BANNED",
       "MARKETPLACE_PARTNER_SELLER_NOT_VALID",
+      "MARKETPLACE_SHIPPED_ITEM_EXPIRED",
+      "MARKETPLACE_SHIPPED_ITEM_NOT_AVAILABLE",
+      "MARKETPLACE_SHIPPED_SELLER_FEATURE_BANNED",
+      "MARKETPLACE_SHIPPED_SELLER_NOT_FULLY_ONBOARDED",
       "MINI_SHOPS_DISABLED_BY_USER",
       "MISSING_CHECKOUT",
       "MISSING_CHECKOUT_CURRENCY",
@@ -436,6 +450,7 @@ module FacebookAds
       "PRODUCT_EXPIRED",
       "PRODUCT_ITEM_HIDDEN_FROM_ALL_SHOPS",
       "PRODUCT_ITEM_INVALID_PARTNER_TOKENS",
+      "PRODUCT_ITEM_MISSING_LOCATION_INFORMATION",
       "PRODUCT_ITEM_NOT_INCLUDED_IN_ANY_SHOP",
       "PRODUCT_ITEM_NOT_VISIBLE",
       "PRODUCT_NOT_APPROVED",
@@ -464,6 +479,7 @@ module FacebookAds
       "RETAILER_ID_NOT_PROVIDED",
       "RETAILER_ID_USED_BY_GROUP",
       "SHOPIFY_INVALID_RETAILER_ID",
+      "SHOPIFY_ITEM_MISSING_DELIVERY_PROFILE_ZERO_INVENTORY",
       "SHOPIFY_ITEM_MISSING_SHIPPING_PROFILE",
       "SHOPS_POLICY_VIOLATION",
       "SUBSCRIPTION_INFO_NOT_ENABLED_FOR_FEED",
@@ -473,11 +489,14 @@ module FacebookAds
       "UNMATCHED_EVENTS",
       "UNSUPPORTED_PRODUCT_CATEGORY",
       "VARIANT_ATTRIBUTE_ISSUE",
+      "VERSION_OVERRIDE_NOT_EXISTS",
       "VIDEO_FETCH_FAILED",
       "VIDEO_FETCH_FAILED_BAD_GATEWAY",
       "VIDEO_FETCH_FAILED_FILE_SIZE_EXCEEDED",
       "VIDEO_FETCH_FAILED_FORBIDDEN",
       "VIDEO_FETCH_FAILED_LINK_BROKEN",
+      "VIDEO_FETCH_FAILED_RATE_LIMITED",
+      "VIDEO_FETCH_FAILED_SERVER_ERROR",
       "VIDEO_FETCH_FAILED_TIMED_OUT",
       "VIDEO_ISSUE_GENERIC",
       "VIDEO_NOT_DOWNLOADABLE",
@@ -811,6 +830,9 @@ module FacebookAds
     field :material, 'string'
     field :mobile_link, 'string'
     field :name, 'string'
+    field :native_commerce, 'bool'
+    field :offer_disclaimer, 'string'
+    field :offer_disclaimer_url, 'string'
     field :ordering_index, 'int'
     field :origin_country, 'string'
     field :overall_ranking, 'int'
@@ -819,6 +841,7 @@ module FacebookAds
     field :post_conversion_signal_based_enforcement_appeal_eligibility, 'bool'
     field :price, 'string'
     field :product_catalog, 'ProductCatalog'
+    field :product_disclosures, { list: 'ProductItemProductDisclosure' }
     field :product_feed, 'ProductFeed'
     field :product_group, 'ProductGroup'
     field :product_local_info, 'ProductItemLocalInfo'

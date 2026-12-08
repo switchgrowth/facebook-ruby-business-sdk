@@ -18,13 +18,6 @@ module FacebookAds
     field :id, 'string'
     has_no_get
     has_no_post
-    has_no_delete
-
-    has_edge :genget do |edge|
-      edge.get 'AdCampaignGroupGet' do |api|
-        api.has_param :fields, 'string'
-      end
-    end
 
   end
 end

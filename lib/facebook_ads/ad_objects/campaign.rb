@@ -391,6 +391,7 @@ module FacebookAds
     field :account_id, 'string'
     field :adlabels, { list: 'AdLabel' }
     field :advantage_state_info, 'AdCampaignGroupAdvantageState'
+    field :bid_constraints, 'AdCampaignGroupBidConstraints'
     field :bid_strategy, { enum: -> { BID_STRATEGY }}
     field :boosted_object_id, 'string'
     field :brand_lift_studies, { list: 'AdStudy' }
@@ -404,12 +405,16 @@ module FacebookAds
     field :created_time, 'datetime'
     field :daily_budget, 'string'
     field :effective_status, { enum: -> { EFFECTIVE_STATUS }}
+    field :frequency_control_specs, { list: 'AdCampaignFrequencyControlSpecs' }
     field :has_secondary_skadnetwork_reporting, 'bool'
     field :id, 'string'
     field :is_adset_budget_sharing_enabled, 'bool'
     field :is_budget_schedule_enabled, 'bool'
     field :is_direct_send_campaign, 'bool'
     field :is_message_campaign, 'bool'
+    field :is_meta_moment_maker_enabled, 'bool'
+    field :is_pca_unified, 'bool'
+    field :is_reels_trending_ads_enabled, 'bool'
     field :is_skadnetwork_attribution, 'bool'
     field :issues_info, { list: 'AdCampaignIssuesInfo' }
     field :last_budget_toggling_time, 'datetime'
@@ -510,6 +515,7 @@ module FacebookAds
         api.has_param :action_breakdowns, { list: { enum: -> { AdsInsights::ACTION_BREAKDOWNS }} }
         api.has_param :action_report_time, { enum: -> { AdsInsights::ACTION_REPORT_TIME }}
         api.has_param :breakdowns, { list: { enum: -> { AdsInsights::BREAKDOWNS }} }
+        api.has_param :cpas_only, 'string'
         api.has_param :date_preset, { enum: -> { AdsInsights::DATE_PRESET }}
         api.has_param :default_summary, 'bool'
         api.has_param :export_columns, { list: 'string' }
@@ -535,6 +541,7 @@ module FacebookAds
         api.has_param :action_breakdowns, { list: { enum: -> { AdsInsights::ACTION_BREAKDOWNS }} }
         api.has_param :action_report_time, { enum: -> { AdsInsights::ACTION_REPORT_TIME }}
         api.has_param :breakdowns, { list: { enum: -> { AdsInsights::BREAKDOWNS }} }
+        api.has_param :cpas_only, 'string'
         api.has_param :date_preset, { enum: -> { AdsInsights::DATE_PRESET }}
         api.has_param :default_summary, 'bool'
         api.has_param :export_columns, { list: 'string' }

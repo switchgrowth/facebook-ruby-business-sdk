@@ -14,6 +14,12 @@ module FacebookAds
   # pull request for this class.
 
   class ProductFeedArticlesAndPublicationsGet < AdObject
+    DISPLAY_FORMAT = [
+      "CAROUSEL_AD",
+      "SHOPS_PDP",
+      "SINGLE_AD",
+    ]
+
 
     field :data, { list: 'object' }
     field :paging, 'object'

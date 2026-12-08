@@ -42,46 +42,13 @@ module FacebookAds
     field :last_updated, 'string'
     field :merchant_order_id, 'string'
     field :order_status, 'object'
-    field :pre_order_details, 'object'
     field :selected_shipping_option, 'object'
     field :ship_by_date, 'string'
     field :shipping_address, 'object'
     has_no_post
     has_no_delete
 
-    has_edge :cancellations do |edge|
-      edge.get
-    end
-
-    has_edge :items do |edge|
-      edge.get
-    end
-
-    has_edge :payments do |edge|
-      edge.get
-    end
-
-    has_edge :promotion_details do |edge|
-      edge.get
-    end
-
-    has_edge :promotions do |edge|
-      edge.get
-    end
-
-    has_edge :refunds do |edge|
-      edge.get
-    end
-
-    has_edge :returns do |edge|
-      edge.get do |api|
-        api.has_param :merchant_return_id, 'string'
-        api.has_param :statuses, { list: { enum: %w{APPROVED DISAPPROVED MERCHANT_MARKED_COMPLETED REFUNDED REQUESTED }} }
-      end
-    end
-
     has_edge :shipments do |edge|
-      edge.get
       edge.post 'CommerceOrder' do |api|
         api.has_param :external_redemption_link, 'string'
         api.has_param :external_shipment_id, 'string'
