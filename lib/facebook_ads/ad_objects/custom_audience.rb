@@ -15,6 +15,24 @@ module FacebookAds
 
   class CustomAudience < AdObject
     include CustomAudienceHelpers
+    AUDIENCE_LABELS = [
+      "APP_USERS",
+      "AT_RISK",
+      "CART_ABANDONERS",
+      "DISENGAGED",
+      "DISQUALIFIED_LEADS",
+      "ENGAGED_USERS",
+      "GENERAL_CUSTOMERS",
+      "HIGH_VALUE_CUSTOMERS",
+      "LOW_VALUE_CUSTOMERS",
+      "OTHER_1",
+      "OTHER_2",
+      "OTHER_3",
+      "QUALIFIED_LEADS",
+      "RECENT_PURCHASERS",
+      "TRIAL_USERS",
+    ]
+
     CLAIM_OBJECTIVE = [
       "AUTOMOTIVE_MODEL",
       "COLLABORATIVE_ADS",
@@ -77,6 +95,7 @@ module FacebookAds
     USAGE_RESTRICTION = [
       "EXCLUSION_ONLY",
       "NONE",
+      "NO_DERIVATIVES",
     ]
 
     USE_FOR_PRODUCTS = [
@@ -93,6 +112,7 @@ module FacebookAds
     field :account_id, 'string'
     field :approximate_count_lower_bound, 'int'
     field :approximate_count_upper_bound, 'int'
+    field :audience_labels, { list: 'string' }
     field :customer_file_source, 'string'
     field :data_source, 'CustomAudienceDataSource'
     field :data_source_types, 'string'

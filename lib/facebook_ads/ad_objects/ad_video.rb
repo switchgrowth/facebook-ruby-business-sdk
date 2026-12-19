@@ -58,6 +58,7 @@ module FacebookAds
       "FACECAST_DVR",
       "FB_AVATAR_ANIMATED_SATP",
       "FB_COLLECTIBLE_VIDEO",
+      "FB_MSGR_STATUS_MEDIA_ELEMENT",
       "FB_QUICKSNAP_VIDEO",
       "FB_SHORTS",
       "FB_SHORTS_CONTENT_REMIXABLE",
@@ -76,6 +77,7 @@ module FacebookAds
       "GOODWILL_VIDEO_SHARE",
       "GOODWILL_VIDEO_TOKEN_REQUIRED",
       "GROUP_POST",
+      "GROUP_POST_REEL",
       "HEURISTIC_CLUSTER_VIDEO",
       "HIGHLIGHT_CLIP_VIDEO",
       "HORIZON_WORLDS_TV",
@@ -95,6 +97,7 @@ module FacebookAds
       "LIVE_CREATIVE_KIT_VIDEO",
       "LIVE_PHOTO",
       "LOOK_NOW_DEPRECATED",
+      "MAGIC_CLIP_DEVICE_UPLOAD",
       "MARKETPLACE_LISTING_VIDEO",
       "MARKETPLACE_PRE_RECORDED_VIDEO",
       "MOMENTS_VIDEO",
@@ -142,6 +145,7 @@ module FacebookAds
       "SLIDESHOW_ANIMOTO",
       "SLIDESHOW_SHAKR",
       "SLIDESHOW_VARIATION_VIDEO",
+      "SOIL_VIDEO",
       "SOUND_PLATFORM_STREAM",
       "SRT_ATTACHMENT",
       "STORIES_VIDEO",
@@ -241,7 +245,6 @@ module FacebookAds
       "INSTREAM_VIDEO_DESKTOP",
       "INSTREAM_VIDEO_IMAGE",
       "INSTREAM_VIDEO_MOBILE",
-      "MESSENGER_MOBILE_INBOX_MEDIA",
       "MESSENGER_MOBILE_STORY_MEDIA",
       "MOBILE_FEED_STANDARD",
       "MOBILE_FULLWIDTH",
@@ -306,7 +309,9 @@ module FacebookAds
     field :premiere_living_room_status, 'string'
     field :privacy, 'Privacy'
     field :published, 'bool'
+    field :replace_audio_status, 'string'
     field :scheduled_publish_time, 'datetime'
+    field :selected_audio_spec, 'object'
     field :source, 'string'
     field :spherical, 'bool'
     field :status, 'VideoStatus'
@@ -343,6 +348,7 @@ module FacebookAds
     field :initial_heading, 'int'
     field :initial_pitch, 'int'
     field :instant_game_entry_point_data, 'string'
+    field :is_ai_generated, 'bool'
     field :is_boost_intended, 'bool'
     field :is_group_linking_post, 'bool'
     field :is_partnership_ad, 'bool'
@@ -430,15 +436,10 @@ module FacebookAds
       edge.get 'Page'
     end
 
-    has_edge :gaming_clip_create do |edge|
-      edge.post 'AdVideo' do |api|
-        api.has_param :duration_seconds, 'double'
-      end
-    end
-
     has_edge :likes do |edge|
       edge.get 'Profile'
       edge.post 'AdVideo' do |api|
+        api.has_param :attribution_id_v2, 'string'
         api.has_param :feedback_source, 'string'
         api.has_param :nectar_module, 'string'
         api.has_param :notify, 'bool'

@@ -17,17 +17,24 @@ module FacebookAds
     ACTION_ATTRIBUTION_WINDOWS = [
       "1d_click",
       "1d_ev",
+      "1d_sequenced",
       "1d_view",
       "28d_click",
+      "28d_sequenced",
       "28d_view",
       "28d_view_all_conversions",
       "28d_view_first_conversion",
       "7d_click",
+      "7d_sequenced",
       "7d_view",
       "7d_view_all_conversions",
       "7d_view_first_conversion",
+      "custom",
       "dda",
       "default",
+      "incrementality",
+      "incrementality_all_conversions",
+      "incrementality_first_conversion",
       "skan_click",
       "skan_click_second_postback",
       "skan_click_third_postback",
@@ -66,6 +73,8 @@ module FacebookAds
       "ad_extension_domain",
       "ad_extension_url",
       "ad_format_asset",
+      "affiliate_click_region",
+      "affiliate_link_url",
       "age",
       "app_id",
       "body_asset",
@@ -77,6 +86,9 @@ module FacebookAds
       "conversion_destination",
       "country",
       "creative_automation_asset_id",
+      "creative_fingerprint_details",
+      "creative_format_classification",
+      "creative_media_type_breakdown",
       "creative_relaxation_asset_type",
       "crm_advertiser_l12_territory_ids",
       "crm_advertiser_subvertical_id",
@@ -85,6 +97,7 @@ module FacebookAds
       "description_asset",
       "device_platform",
       "dma",
+      "existing_post_id",
       "fidelity_type",
       "flexible_format_asset_type",
       "frequency_value",
@@ -96,6 +109,10 @@ module FacebookAds
       "image_asset",
       "impression_device",
       "impression_view_time_advertiser_hour_v2",
+      "instagram_ads_follow_type",
+      "instagram_ads_instagram_media_product_type",
+      "instagram_ads_time_since_creation_bucket",
+      "internal_campaign_id",
       "is_auto_advance",
       "is_conversion_id_modeled",
       "is_rendered_as_delayed_skip_ad",
@@ -107,11 +124,16 @@ module FacebookAds
       "media_creator",
       "media_destination_url",
       "media_format",
+      "media_id",
       "media_origin_url",
       "media_text_content",
       "media_type",
       "mmm",
+      "msa_seller_name",
+      "overlap_segment",
+      "pa_creator_ig_handle",
       "place_page_id",
+      "placement_path",
       "platform_position",
       "postback_sequence_index",
       "product_brand_breakdown",
@@ -124,12 +146,15 @@ module FacebookAds
       "product_group_content_id_breakdown",
       "product_id",
       "publisher_platform",
+      "purchased_brand",
+      "purchased_category",
       "redownload",
       "reels_trending_topic",
       "region",
       "rta_ugc_topic",
       "rule_set_id",
       "rule_set_name",
+      "signal_source",
       "signal_source_bucket",
       "skan_campaign_id",
       "skan_conversion_id",
@@ -144,6 +169,7 @@ module FacebookAds
       "user_persona_id",
       "user_persona_name",
       "video_asset",
+      "zip",
     ]
 
     DATE_PRESET = [
@@ -214,6 +240,7 @@ module FacebookAds
     field :advanced_reach_28d_lookback, 'string'
     field :advanced_reach_7d_lookback, 'string'
     field :age_targeting, 'string'
+    field :aggregated_play_time_per_reach, { list: 'AdsActionStats' }
     field :anchor_event_attribution_setting, 'string'
     field :anchor_events_performance_indicator, 'string'
     field :attribution_setting, 'string'
@@ -232,6 +259,27 @@ module FacebookAds
     field :catalog_segment_value_omni_purchase_roas, { list: 'AdsActionStats' }
     field :catalog_segment_value_website_purchase_roas, { list: 'AdsActionStats' }
     field :clicks, 'string'
+    field :configurable_attribution_action, { list: 'AdsActionStats' }
+    field :configurable_attribution_actionvalue, { list: 'AdsActionStats' }
+    field :configurable_audience_overlap_reach, { list: 'AdsActionStats' }
+    field :configurable_audience_overlap_with_conv_action, 'string'
+    field :configurable_audience_overlap_with_conv_converters, 'string'
+    field :configurable_audience_overlap_with_conv_exposure_cost, 'string'
+    field :configurable_audience_overlap_with_conv_exposure_impressions, 'string'
+    field :configurable_audience_overlap_with_conv_exposure_reach, 'string'
+    field :configurable_creative_format_performance_adset_count, 'string'
+    field :configurable_creative_format_performance_clicks, 'string'
+    field :configurable_creative_format_performance_conversions, 'string'
+    field :configurable_creative_format_performance_converters, 'string'
+    field :configurable_creative_format_performance_impressions, 'string'
+    field :configurable_creative_format_performance_spend, 'string'
+    field :configurable_placement_ptc_conversions, 'string'
+    field :configurable_placement_ptc_converters, 'string'
+    field :configurable_placement_ptc_reach, 'string'
+    field :configurable_reachbyfrequency_action, { list: 'AdsActionStats' }
+    field :configurable_reachbyfrequency_impressions_cost, 'string'
+    field :configurable_reachbyfrequency_impressions_count, 'string'
+    field :configurable_reachbyfrequency_reach, 'string'
     field :conversion_lead_rate, { list: 'AdsActionStats' }
     field :conversion_leads, { list: 'AdsActionStats' }
     field :conversion_rate_ranking, 'string'
@@ -259,6 +307,7 @@ module FacebookAds
     field :converted_promoted_product_website_pixel_purchase_value, { list: 'AdsActionStats' }
     field :cost_per_15_sec_video_view, { list: 'AdsActionStats' }
     field :cost_per_2_sec_continuous_video_view, { list: 'AdsActionStats' }
+    field :cost_per_6_sec_video_view, { list: 'AdsActionStats' }
     field :cost_per_action_type, { list: 'AdsActionStats' }
     field :cost_per_ad_click, { list: 'AdsActionStats' }
     field :cost_per_conversion, { list: 'AdsActionStats' }
@@ -267,6 +316,8 @@ module FacebookAds
     field :cost_per_estimated_ad_recallers, 'string'
     field :cost_per_inline_link_click, 'string'
     field :cost_per_inline_post_engagement, 'string'
+    field :cost_per_message_delivered, 'string'
+    field :cost_per_mmp_credited_install, { list: 'AdsActionStats' }
     field :cost_per_objective_result, { list: 'object' }
     field :cost_per_one_thousand_ad_impression, { list: 'AdsActionStats' }
     field :cost_per_outbound_click, { list: 'AdsActionStats' }
@@ -281,6 +332,11 @@ module FacebookAds
     field :cpm, 'string'
     field :cpp, 'string'
     field :created_time, 'string'
+    field :creative_diversity_data, { list: 'object' }
+    field :creative_diversity_label, 'string'
+    field :creative_diversity_score, 'string'
+    field :creative_fatigue_summary, { list: 'object' }
+    field :creative_fatigued_ads, { list: 'object' }
     field :creative_media_type, 'string'
     field :ctr, 'string'
     field :date_start, 'string'
@@ -302,6 +358,7 @@ module FacebookAds
     field :inline_link_click_ctr, 'string'
     field :inline_link_clicks, 'string'
     field :inline_post_engagement, 'string'
+    field :instagram_profile_follow, 'string'
     field :instagram_profile_visits, 'string'
     field :instagram_upcoming_event_reminders_set, 'string'
     field :instant_experience_clicks_to_open, 'string'
@@ -331,20 +388,23 @@ module FacebookAds
     field :marketing_messages_sent, 'string'
     field :marketing_messages_spend, 'string'
     field :marketing_messages_spend_currency, 'string'
-    field :marketing_messages_website_add_to_cart, 'string'
-    field :marketing_messages_website_initiate_checkout, 'string'
-    field :marketing_messages_website_purchase, 'string'
-    field :marketing_messages_website_purchase_values, 'string'
+    field :messages_delivered, 'string'
+    field :messages_delivered_ctr, 'string'
+    field :mmp_credited_install, { list: 'AdsActionStats' }
     field :mobile_app_purchase_roas, { list: 'AdsActionStats' }
+    field :msa_seller_budget, 'int'
     field :multi_event_conversion_attribution_setting, 'string'
     field :objective, 'string'
     field :objective_result_rate, { list: 'object' }
     field :objective_results, { list: 'object' }
     field :onsite_conversion_messaging_detected_purchase_deduped, { list: 'AdsActionStats' }
+    field :opportunity_score_l4, 'string'
     field :optimization_goal, 'string'
     field :outbound_clicks, { list: 'AdsActionStats' }
     field :outbound_clicks_ctr, { list: 'AdsActionStats' }
     field :place_page_name, 'string'
+    field :playable_average_game_length, 'string'
+    field :playable_game_start_rate, 'string'
     field :product_group_retailer_id, 'string'
     field :product_retailer_id, 'string'
     field :product_views, 'string'
@@ -354,9 +414,11 @@ module FacebookAds
     field :qualifying_question_qualify_answer_rate, 'string'
     field :quality_ranking, 'string'
     field :reach, 'string'
+    field :read_rate, 'string'
     field :result_rate, { list: 'object' }
     field :result_values_performance_indicator, 'string'
     field :results, { list: 'object' }
+    field :shop_clicks, 'string'
     field :shops_assisted_purchases, 'string'
     field :social_spend, 'string'
     field :spend, 'string'
@@ -378,6 +440,7 @@ module FacebookAds
     field :updated_time, 'string'
     field :video_15_sec_watched_actions, { list: 'AdsActionStats' }
     field :video_30_sec_watched_actions, { list: 'AdsActionStats' }
+    field :video_6_sec_watched_actions, { list: 'AdsActionStats' }
     field :video_avg_time_watched_actions, { list: 'AdsActionStats' }
     field :video_continuous_2_sec_watched_actions, { list: 'AdsActionStats' }
     field :video_p100_watched_actions, { list: 'AdsActionStats' }

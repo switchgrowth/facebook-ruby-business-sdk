@@ -33,9 +33,65 @@ module FacebookAds
       "media_titles",
       "offer_items",
       "offline_commerce",
-      "professional_services",
+      "services",
       "transactable_items",
       "vehicles",
+    ]
+
+    CHECKOUT_COUNTRY = [
+      "AR",
+      "AT",
+      "AU",
+      "BE",
+      "BG",
+      "BR",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EC",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HK",
+      "HR",
+      "HU",
+      "IE",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "MX",
+      "NL",
+      "NO",
+      "PE",
+      "PH",
+      "PK",
+      "PL",
+      "PR",
+      "PT",
+      "RO",
+      "SE",
+      "SG",
+      "SI",
+      "SK",
+      "TH",
+      "TR",
+      "TW",
+      "US",
+      "UY",
+      "VN",
     ]
 
     ENABLED_COLLAB_TERMS = [
@@ -60,10 +116,6 @@ module FacebookAds
       "ADVERTISE",
       "MANAGE",
       "MANAGE_AR",
-    ]
-
-    STANDARD = [
-      "google",
     ]
 
     ITEM_SUB_TYPE = [
@@ -109,6 +161,10 @@ module FacebookAds
       "VIEW_ITEM",
     ]
 
+    STANDARD = [
+      "google",
+    ]
+
 
     field :ad_account_to_collaborative_ads_share_settings, 'CollaborativeAdsShareSettings'
     field :agency_collaborative_ads_share_settings, 'CollaborativeAdsShareSettings'
@@ -126,6 +182,7 @@ module FacebookAds
     field :name, 'string'
     field :owner_business, 'Business'
     field :product_count, 'int'
+    field :show_assign_permissions, 'bool'
     field :store_catalog_settings, 'StoreCatalogSettings'
     field :user_access_expire_time, 'datetime'
     field :vertical, 'string'
@@ -173,15 +230,6 @@ module FacebookAds
       end
     end
 
-    has_edge :batch do |edge|
-      edge.post 'ProductCatalog' do |api|
-        api.has_param :allow_upsert, 'bool'
-        api.has_param :fbe_external_business_id, 'string'
-        api.has_param :requests, { list: 'hash' }
-        api.has_param :version, 'int'
-      end
-    end
-
     has_edge :catalog_store do |edge|
       edge.post 'StoreCatalogSettings' do |api|
         api.has_param :page, 'string'
@@ -224,14 +272,6 @@ module FacebookAds
 
     has_edge :collaborative_ads_share_settings do |edge|
       edge.get 'CollaborativeAdsShareSettings'
-    end
-
-    has_edge :cpas_lsb_image_bank do |edge|
-      edge.post 'CpasLsbImageBank' do |api|
-        api.has_param :ad_group_id, 'int'
-        api.has_param :agency_business_id, 'int'
-        api.has_param :backup_image_urls, { list: 'string' }
-      end
     end
 
     has_edge :creator_asset_creatives do |edge|
@@ -287,7 +327,7 @@ module FacebookAds
     end
 
     has_edge :geolocated_items_batch do |edge|
-      edge.post 'ProductCatalog' do |api|
+      edge.post do |api|
         api.has_param :allow_upsert, 'bool'
         api.has_param :item_type, 'string'
         api.has_param :requests, 'hash'
@@ -322,10 +362,10 @@ module FacebookAds
       edge.get 'ProductCatalogHotelRoomsBatch' do |api|
         api.has_param :handle, 'string'
       end
-      edge.post 'ProductCatalog' do |api|
+      edge.post 'ProductCatalogHotelRoomsBatch' do |api|
         api.has_param :file, 'file'
         api.has_param :password, 'string'
-        api.has_param :standard, { enum: -> { ProductCatalog::STANDARD }}
+        api.has_param :standard, { enum: -> { ProductCatalogHotelRoomsBatch::STANDARD }}
         api.has_param :update_only, 'bool'
         api.has_param :url, 'string'
         api.has_param :username, 'string'
@@ -398,44 +438,6 @@ module FacebookAds
       end
     end
 
-    has_edge :media_titles do |edge|
-      edge.post do |api|
-        api.has_param :additional_image_urls, { list: 'string' }
-        api.has_param :android_app_name, 'string'
-        api.has_param :android_class, 'string'
-        api.has_param :android_package, 'string'
-        api.has_param :android_url, 'string'
-        api.has_param :awards, { list: 'string' }
-        api.has_param :cast, { list: 'string' }
-        api.has_param :category, 'string'
-        api.has_param :currency, 'string'
-        api.has_param :description, 'string'
-        api.has_param :director, { list: 'string' }
-        api.has_param :fb_product_category, 'string'
-        api.has_param :genre, { list: 'string' }
-        api.has_param :image_url, 'string'
-        api.has_param :ios_app_name, 'string'
-        api.has_param :ios_app_store_id, 'int'
-        api.has_param :ios_url, 'string'
-        api.has_param :ipad_app_name, 'string'
-        api.has_param :ipad_app_store_id, 'int'
-        api.has_param :ipad_url, 'string'
-        api.has_param :iphone_app_name, 'string'
-        api.has_param :iphone_app_store_id, 'int'
-        api.has_param :iphone_url, 'string'
-        api.has_param :media_category, 'string'
-        api.has_param :name, 'string'
-        api.has_param :price, 'int'
-        api.has_param :rating, 'string'
-        api.has_param :release_date, 'string'
-        api.has_param :retailer_id, 'string'
-        api.has_param :url, 'string'
-        api.has_param :windows_phone_app_id, 'string'
-        api.has_param :windows_phone_app_name, 'string'
-        api.has_param :windows_phone_url, 'string'
-      end
-    end
-
     has_edge :pricing_variables_batch do |edge|
       edge.get 'ProductCatalogPricingVariablesBatch' do |api|
         api.has_param :handle, 'string'
@@ -453,6 +455,7 @@ module FacebookAds
     has_edge :product_feeds do |edge|
       edge.get 'ProductFeed'
       edge.post 'ProductFeed' do |api|
+        api.has_param :configuration_source_name, 'string'
         api.has_param :country, 'string'
         api.has_param :default_currency, 'string'
         api.has_param :deletion_enabled, 'bool'
@@ -657,7 +660,7 @@ module FacebookAds
     end
 
     has_edge :version_items_batch do |edge|
-      edge.post 'ProductCatalog' do |api|
+      edge.post do |api|
         api.has_param :allow_upsert, 'bool'
         api.has_param :item_type, 'string'
         api.has_param :item_version, 'string'

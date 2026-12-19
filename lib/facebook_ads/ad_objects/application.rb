@@ -33,6 +33,7 @@ module FacebookAds
 
     AN_PLATFORMS = [
       "ANDROID",
+      "CTV",
       "DESKTOP",
       "GALAXY",
       "INSTANT_ARTICLES",
@@ -222,6 +223,7 @@ module FacebookAds
 
     has_edge :activities do |edge|
       edge.post do |api|
+        api.has_param :add_to_messaging_customer_base_for_whatsapp, 'string'
         api.has_param :advertiser_id, 'string'
         api.has_param :advertiser_tracking_enabled, 'bool'
         api.has_param :anon_id, 'string'
@@ -235,10 +237,12 @@ module FacebookAds
         api.has_param :bundle_short_version, 'string'
         api.has_param :bundle_version, 'string'
         api.has_param :campaign_ids, 'string'
+        api.has_param :circuit_breaker_timeout_ms, 'int'
         api.has_param :click_id, 'string'
         api.has_param :consider_views, 'bool'
         api.has_param :custom_events, { list: 'object' }
         api.has_param :custom_events_file, 'file'
+        api.has_param :custom_vendor_id, 'string'
         api.has_param :data_processing_options, { list: 'string' }
         api.has_param :data_processing_options_country, 'int'
         api.has_param :data_processing_options_state, 'int'
@@ -253,7 +257,11 @@ module FacebookAds
         api.has_param :install_referrer, 'string'
         api.has_param :install_timestamp, 'double'
         api.has_param :installer_package, 'string'
+        api.has_param :is_circuit_breaker_active, 'bool'
         api.has_param :is_fb, 'bool'
+        api.has_param :is_redownload, 'bool'
+        api.has_param :last_new_install_time, 'int'
+        api.has_param :last_session_time, 'int'
         api.has_param :limited_data_use, 'bool'
         api.has_param :meta_install_referrer, 'string'
         api.has_param :migration_bundle, 'string'
@@ -495,10 +503,12 @@ module FacebookAds
         api.has_param :fb_adgroup_id, 'int'
         api.has_param :fb_click_time, 'int'
         api.has_param :fb_view_time, 'int'
+        api.has_param :fbc, 'string'
         api.has_param :google_install_referrer, 'string'
         api.has_param :inactivity_window_hours, 'int'
         api.has_param :install_id, 'string'
         api.has_param :is_fb, 'bool'
+        api.has_param :is_paid, 'bool'
         api.has_param :meta_install_referrer, 'string'
         api.has_param :used_install_referrer, 'bool'
         api.has_param :view_attr_window, 'int'
@@ -588,6 +598,7 @@ module FacebookAds
       edge.post do |api|
         api.has_param :callback_url, 'string'
         api.has_param :fields, { list: 'string' }
+        api.has_param :include_client_certificate, 'bool'
         api.has_param :include_values, 'bool'
         api.has_param :object, 'string'
         api.has_param :verify_token, 'string'

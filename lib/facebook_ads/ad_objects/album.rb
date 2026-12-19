@@ -68,6 +68,7 @@ module FacebookAds
     has_edge :likes do |edge|
       edge.get 'Profile'
       edge.post 'Album' do |api|
+        api.has_param :attribution_id_v2, 'string'
         api.has_param :feedback_source, 'string'
         api.has_param :nectar_module, 'string'
         api.has_param :notify, 'bool'
@@ -88,6 +89,7 @@ module FacebookAds
         api.has_param :backdated_time, 'datetime'
         api.has_param :backdated_time_granularity, { enum: -> { Photo::BACKDATED_TIME_GRANULARITY }}
         api.has_param :caption, 'string'
+        api.has_param :composer_entry_point, 'string'
         api.has_param :composer_session_id, 'string'
         api.has_param :direct_share_status, 'int'
         api.has_param :feed_targeting, 'object'
@@ -113,7 +115,6 @@ module FacebookAds
         api.has_param :place, 'object'
         api.has_param :privacy, 'string'
         api.has_param :profile_id, 'int'
-        api.has_param :provenance_info, 'hash'
         api.has_param :proxied_app_id, 'string'
         api.has_param :published, 'bool'
         api.has_param :qn, 'string'

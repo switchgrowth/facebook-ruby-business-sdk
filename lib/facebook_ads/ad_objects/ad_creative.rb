@@ -27,6 +27,7 @@ module FacebookAds
       "BOOK_TRAVEL",
       "BROWSE_SHOP",
       "BUY",
+      "BUY_ACTIVITY_TICKETS",
       "BUY_NOW",
       "BUY_TICKETS",
       "BUY_VIA_MESSAGE",
@@ -62,6 +63,7 @@ module FacebookAds
       "INSTALL_APP",
       "INSTALL_MOBILE_APP",
       "JOIN_CHANNEL",
+      "JOIN_LIVE_VIDEO",
       "LEARN_MORE",
       "LIKE_PAGE",
       "LISTEN_MUSIC",
@@ -95,6 +97,7 @@ module FacebookAds
       "SOTTO_SUBSCRIBE",
       "START_A_CHAT",
       "START_ORDER",
+      "STREAM_NOW",
       "SUBSCRIBE",
       "SWIPE_UP_PRODUCT",
       "SWIPE_UP_SHOP",
@@ -113,6 +116,7 @@ module FacebookAds
       "VISIT_WEBSITE",
       "WATCH_LIVE_VIDEO",
       "WATCH_MORE",
+      "WATCH_NOW",
       "WATCH_VIDEO",
       "WHATSAPP_MESSAGE",
       "WOODHENGE_SUPPORT",
@@ -213,6 +217,7 @@ module FacebookAds
     field :existing_post_title, 'string'
     field :facebook_branded_content, 'AdCreativeFacebookBrandedContent'
     field :format_transformation_spec, { list: 'AdCreativeFormatTransformationSpec' }
+    field :generative_asset_spec, 'AdCreativeGenerativeAssetSpec'
     field :id, 'string'
     field :image_crops, 'AdsImageCrops'
     field :image_hash, 'string'
@@ -249,6 +254,7 @@ module FacebookAds
     field :regional_regulation_disclaimer_spec, 'AdCreativeRegionalRegulationDisclaimer'
     field :source_facebook_post_id, 'string'
     field :source_instagram_media_id, 'string'
+    field :source_threads_media_id, 'string'
     field :status, { enum: -> { STATUS }}
     field :template_url, 'string'
     field :template_url_spec, 'AdCreativeTemplateUrlSpec'
@@ -258,9 +264,11 @@ module FacebookAds
     field :url_tags, 'string'
     field :use_page_actor_override, 'bool'
     field :video_id, 'string'
+    field :wamo_whatsapp_identity_spec, 'AdCreativeWamoWhatsAppIdentitySpec'
     field :execution_options, { list: { enum: -> { EXECUTION_OPTIONS }} }
     field :image_file, 'string'
     field :is_dco_internal, 'bool'
+    field :media_optimization_spec, 'hash'
 
     has_edge :adlabels do |edge|
       edge.post 'AdCreative' do |api|

@@ -19,8 +19,8 @@ module FacebookAds
     field :has_ownership_been_updated, 'bool'
     field :id, 'string'
     field :num_assets, 'int'
-    field :receiving_rights_holder, 'Profile'
-    field :sending_rights_holder, 'Profile'
+    field :receiving_rights_holder_owner, 'object'
+    field :sending_rights_holder_owner, 'object'
     field :status, 'string'
     field :transfer_territories, { list: 'string' }
     field :transfer_time, 'datetime'

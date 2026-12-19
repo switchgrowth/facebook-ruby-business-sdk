@@ -17,7 +17,6 @@ module FacebookAds
 
     field :book_on_website_text, 'string'
     field :call_business_text, 'string'
-    field :call_to_action_title, 'string'
     field :chat_on_messenger_text, 'string'
     field :chat_on_whatsapp_text, 'string'
     field :contact_information_text, 'string'
@@ -55,6 +54,7 @@ module FacebookAds
     field :return_to_facebook_text, 'string'
     field :review_your_info_text, 'string'
     field :secure_sharing_text, 'string'
+    field :secure_sharing_text_for_embedded_booking, 'string'
     field :secure_sharing_text_for_embedded_booking_calendly, 'string'
     field :secure_sharing_text_for_embedded_booking_ghl, 'string'
     field :secure_sharing_text_for_optional_privacy_policy, 'string'

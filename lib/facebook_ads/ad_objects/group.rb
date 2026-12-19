@@ -39,37 +39,7 @@ module FacebookAds
       "NONE",
       "PARENTING",
       "STREAMER",
-      "WORK_ANNOUNCEMENT",
-      "WORK_DEMO_GROUP",
-      "WORK_DISCUSSION",
-      "WORK_EPHEMERAL",
-      "WORK_FEEDBACK",
-      "WORK_FOR_SALE",
-      "WORK_GARDEN",
-      "WORK_INTEGRITY",
-      "WORK_LEARNING",
-      "WORK_MENTORSHIP",
-      "WORK_MULTI_COMPANY",
-      "WORK_RECRUITING",
-      "WORK_SOCIAL",
-      "WORK_STAGES",
-      "WORK_TEAM",
-      "WORK_TEAMWORK",
-    ]
-
-    GROUP_TYPE = [
-      "CASUAL",
-      "COWORKERS",
-      "CUSTOM",
-      "FOR_SALE",
-      "FOR_WORK",
-      "GAME",
-      "HEALTH_SUPPORT",
-      "JOBS",
-      "LEARNING",
-      "NONE",
-      "PARENTING",
-      "STREAMER",
+      "WORK_AGENT_TO_AGENT",
       "WORK_ANNOUNCEMENT",
       "WORK_DEMO_GROUP",
       "WORK_DISCUSSION",
@@ -114,7 +84,7 @@ module FacebookAds
       edge.delete do |api|
         api.has_param :uid, 'int'
       end
-      edge.post 'Group' do |api|
+      edge.post 'User' do |api|
         api.has_param :uid, 'int'
       end
     end
@@ -255,19 +225,6 @@ module FacebookAds
 
     has_edge :groups do |edge|
       edge.get 'Group'
-      edge.post 'Group' do |api|
-        api.has_param :admin, 'int'
-        api.has_param :description, 'string'
-        api.has_param :group_icon_id, 'string'
-        api.has_param :group_type, { enum: -> { Group::GROUP_TYPE }}
-        api.has_param :join_setting, { enum: -> { Group::JOIN_SETTING }}
-        api.has_param :name, 'string'
-        api.has_param :parent_id, 'string'
-        api.has_param :post_permissions, { enum: -> { Group::POST_PERMISSIONS }}
-        api.has_param :post_requires_admin_approval, 'bool'
-        api.has_param :privacy, 'string'
-        api.has_param :ref, 'string'
-      end
     end
 
     has_edge :live_videos do |edge|
@@ -304,7 +261,7 @@ module FacebookAds
         api.has_param :email, 'string'
         api.has_param :member, 'int'
       end
-      edge.post 'Group' do |api|
+      edge.post 'User' do |api|
         api.has_param :email, 'string'
         api.has_param :from, 'int'
         api.has_param :member, 'int'
@@ -329,6 +286,7 @@ module FacebookAds
         api.has_param :backdated_time, 'datetime'
         api.has_param :backdated_time_granularity, { enum: -> { Photo::BACKDATED_TIME_GRANULARITY }}
         api.has_param :caption, 'string'
+        api.has_param :composer_entry_point, 'string'
         api.has_param :composer_session_id, 'string'
         api.has_param :direct_share_status, 'int'
         api.has_param :feed_targeting, 'object'
@@ -354,7 +312,6 @@ module FacebookAds
         api.has_param :place, 'object'
         api.has_param :privacy, 'string'
         api.has_param :profile_id, 'int'
-        api.has_param :provenance_info, 'hash'
         api.has_param :proxied_app_id, 'string'
         api.has_param :published, 'bool'
         api.has_param :qn, 'string'
@@ -418,6 +375,7 @@ module FacebookAds
         api.has_param :initial_heading, 'int'
         api.has_param :initial_pitch, 'int'
         api.has_param :instant_game_entry_point_data, 'string'
+        api.has_param :is_ai_generated, 'bool'
         api.has_param :is_boost_intended, 'bool'
         api.has_param :is_explicit_share, 'bool'
         api.has_param :is_group_linking_post, 'bool'
@@ -438,6 +396,7 @@ module FacebookAds
         api.has_param :referenced_sticker_id, 'string'
         api.has_param :replace_video_id, 'string'
         api.has_param :scheduled_publish_time, 'int'
+        api.has_param :selected_audio_spec, 'hash'
         api.has_param :slideshow_spec, 'hash'
         api.has_param :source, 'string'
         api.has_param :source_instagram_media_id, 'string'

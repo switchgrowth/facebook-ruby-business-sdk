@@ -20,10 +20,11 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :publications do |edge|
+    has_edge :articles_and_publications do |edge|
       edge.get 'ProductFeedArticlesAndPublicationsGet' do |api|
         api.has_param :after, 'string'
         api.has_param :before, 'string'
+        api.has_param :display_format, { enum: -> { ProductFeedArticlesAndPublicationsGet::DISPLAY_FORMAT }}
         api.has_param :limit, 'int'
         api.has_param :summary, 'bool'
       end

@@ -15,10 +15,14 @@ module FacebookAds
 
   class ProductCatalogArticlesAndPublications < AdObject
 
-    has_no_id
+    field :id, 'string'
     has_no_get
     has_no_post
     has_no_delete
+
+    has_edge :articles_and_publications do |edge|
+      edge.post 'ProductCatalogArticlesAndPublicationsPost'
+    end
 
   end
 end

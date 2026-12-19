@@ -27,6 +27,7 @@ module FacebookAds
       "BOOK_TRAVEL",
       "BROWSE_SHOP",
       "BUY",
+      "BUY_ACTIVITY_TICKETS",
       "BUY_NOW",
       "BUY_TICKETS",
       "BUY_VIA_MESSAGE",
@@ -62,6 +63,7 @@ module FacebookAds
       "INSTALL_APP",
       "INSTALL_MOBILE_APP",
       "JOIN_CHANNEL",
+      "JOIN_LIVE_VIDEO",
       "LEARN_MORE",
       "LIKE_PAGE",
       "LISTEN_MUSIC",
@@ -95,6 +97,7 @@ module FacebookAds
       "SOTTO_SUBSCRIBE",
       "START_A_CHAT",
       "START_ORDER",
+      "STREAM_NOW",
       "SUBSCRIBE",
       "SWIPE_UP_PRODUCT",
       "SWIPE_UP_SHOP",
@@ -113,6 +116,7 @@ module FacebookAds
       "VISIT_WEBSITE",
       "WATCH_LIVE_VIDEO",
       "WATCH_MORE",
+      "WATCH_NOW",
       "WATCH_VIDEO",
       "WHATSAPP_MESSAGE",
       "WOODHENGE_SUPPORT",
@@ -147,6 +151,7 @@ module FacebookAds
     field :translations, { list: 'object' }
     field :upcoming_events, { list: 'object' }
     field :videos, { list: 'AdAssetFeedSpecVideo' }
+    field :web_destination_spec, 'object'
     has_no_id
     has_no_get
     has_no_post

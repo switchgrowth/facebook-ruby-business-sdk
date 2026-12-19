@@ -22,13 +22,17 @@ module FacebookAds
     field :duplication_source, 'string'
     field :dynamic_site_links_spec, 'object'
     field :enable_social_feedback_preservation, 'bool'
+    field :featured_offering_spec, 'object'
     field :intent, 'object'
+    field :ncs_testimonial, 'object'
     field :pca_spec, 'object'
     field :product_media_metadata_spec, 'object'
     field :promotion_metadata_spec, { list: 'AdCreativePromotionMetadataSpec' }
+    field :selected_video_id, 'string'
     field :site_links_data_consented, 'object'
     field :site_links_spec, { list: 'AdCreativeSiteLinksSpec' }
     field :source_url, 'string'
+    field :ugc_spec, 'object'
     field :website_media_spec, 'object'
     field :website_summary_spec, 'object'
     has_no_id

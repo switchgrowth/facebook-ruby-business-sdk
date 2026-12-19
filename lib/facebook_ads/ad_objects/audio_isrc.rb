@@ -18,6 +18,7 @@ module FacebookAds
     field :all_kg_featured_artists, 'string'
     field :all_kg_main_artists, 'string'
     field :artist_profile_picture_url, 'string'
+    field :canonical_audio_asset, 'AudioAsset'
     field :id, 'string'
     field :isrc, 'string'
     field :publishing_rights_data, 'object'

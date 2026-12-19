@@ -129,6 +129,7 @@ module FacebookAds
         api.has_param :client_business, 'string'
         api.has_param :confidence_level, 'double'
         api.has_param :cooldown_start_time, 'int'
+        api.has_param :creative_test_config, 'hash'
         api.has_param :description, 'string'
         api.has_param :end_time, 'int'
         api.has_param :name, 'string'
@@ -176,6 +177,10 @@ module FacebookAds
       end
     end
 
+    has_edge :assigned_instagram_accounts do |edge|
+      edge.get 'IgUser'
+    end
+
     has_edge :assigned_pages do |edge|
       edge.get 'Page' do |api|
         api.has_param :pages, { list: 'int' }
@@ -218,6 +223,8 @@ module FacebookAds
         api.has_param :folder, 'string'
         api.has_param :platform, { enum: -> { UnifiedThread::PLATFORM }}
         api.has_param :tags, { list: 'string' }
+        api.has_param :updated_after_ms, 'int'
+        api.has_param :updated_before_ms, 'int'
         api.has_param :user_id, 'string'
       end
     end
@@ -413,7 +420,7 @@ module FacebookAds
         api.has_param :broadcast_status, { list: { enum: -> { LiveVideo::BROADCAST_STATUS }} }
         api.has_param :source, { enum: -> { LiveVideo::SOURCE }}
       end
-      edge.post 'LiveVideo' do |api|
+      edge.post do |api|
         api.has_param :content_tags, { list: 'string' }
         api.has_param :description, 'string'
         api.has_param :enable_backup_ingest, 'bool'
@@ -425,14 +432,14 @@ module FacebookAds
         api.has_param :is_spherical, 'bool'
         api.has_param :original_fov, 'int'
         api.has_param :privacy, 'string'
-        api.has_param :projection, { enum: -> { LiveVideo::PROJECTION }}
+        api.has_param :projection, { enum: %w{CUBEMAP EQUIRECTANGULAR HALF_EQUIRECTANGULAR }}
         api.has_param :published, 'bool'
         api.has_param :schedule_custom_profile_image, 'file'
-        api.has_param :spatial_audio_format, { enum: -> { LiveVideo::SPATIAL_AUDIO_FORMAT }}
-        api.has_param :status, { enum: -> { LiveVideo::STATUS }}
-        api.has_param :stereoscopic_mode, { enum: -> { LiveVideo::STEREOSCOPIC_MODE }}
+        api.has_param :spatial_audio_format, { enum: %w{ambiX_4 }}
+        api.has_param :status, { enum: %w{LIVE_NOW SCHEDULED_CANCELED SCHEDULED_LIVE SCHEDULED_UNPUBLISHED UNPUBLISHED }}
+        api.has_param :stereoscopic_mode, { enum: %w{LEFT_RIGHT MONO MULTI_VIEW TOP_BOTTOM }}
         api.has_param :stop_on_delete_stream, 'bool'
-        api.has_param :stream_type, { enum: -> { LiveVideo::STREAM_TYPE }}
+        api.has_param :stream_type, { enum: %w{AMBIENT REGULAR }}
         api.has_param :title, 'string'
       end
     end
@@ -456,12 +463,15 @@ module FacebookAds
     has_edge :notifications do |edge|
       edge.post 'User' do |api|
         api.has_param :bot_message_payload_elements, 'string'
+        api.has_param :button_title, 'string'
         api.has_param :filtering, { list: { enum: -> { User::FILTERING }} }
+        api.has_param :game_metadata, 'string'
         api.has_param :href, 'object'
         api.has_param :label, 'string'
         api.has_param :message, 'hash'
         api.has_param :notif_ids, { list: 'string' }
         api.has_param :notification_content_id, 'int'
+        api.has_param :notification_contents, { list: 'hash' }
         api.has_param :payload, 'string'
         api.has_param :read, 'bool'
         api.has_param :ref, 'string'
@@ -505,6 +515,7 @@ module FacebookAds
         api.has_param :backdated_time, 'datetime'
         api.has_param :backdated_time_granularity, { enum: -> { Photo::BACKDATED_TIME_GRANULARITY }}
         api.has_param :caption, 'string'
+        api.has_param :composer_entry_point, 'string'
         api.has_param :composer_session_id, 'string'
         api.has_param :direct_share_status, 'int'
         api.has_param :feed_targeting, 'object'
@@ -530,7 +541,6 @@ module FacebookAds
         api.has_param :place, 'object'
         api.has_param :privacy, 'string'
         api.has_param :profile_id, 'int'
-        api.has_param :provenance_info, 'hash'
         api.has_param :proxied_app_id, 'string'
         api.has_param :published, 'bool'
         api.has_param :qn, 'string'
@@ -619,6 +629,7 @@ module FacebookAds
         api.has_param :initial_heading, 'int'
         api.has_param :initial_pitch, 'int'
         api.has_param :instant_game_entry_point_data, 'string'
+        api.has_param :is_ai_generated, 'bool'
         api.has_param :is_boost_intended, 'bool'
         api.has_param :is_explicit_share, 'bool'
         api.has_param :is_group_linking_post, 'bool'
@@ -639,6 +650,7 @@ module FacebookAds
         api.has_param :publish_event_id, 'int'
         api.has_param :referenced_sticker_id, 'string'
         api.has_param :replace_video_id, 'string'
+        api.has_param :selected_audio_spec, 'hash'
         api.has_param :slideshow_spec, 'hash'
         api.has_param :source, 'string'
         api.has_param :source_instagram_media_id, 'string'
