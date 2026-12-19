@@ -14,8 +14,8 @@ RSpec.describe 'Requests on the node itself' do
     end
   end
 
-  it 'deletes an AdCampaign at its own path' do
-    FacebookAds::AdCampaign.get('123', session).destroy
+  it 'deletes an AdCampaignGroup at its own path' do
+    FacebookAds::AdCampaignGroup.get('123', session).destroy
 
     expect(requests).to eq([[:delete, '123']])
   end

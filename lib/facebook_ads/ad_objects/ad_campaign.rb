@@ -16,15 +16,8 @@ module FacebookAds
   class AdCampaign < AdObject
 
     field :id, 'string'
-    has_no_get
     has_no_post
     has_no_delete
-
-    has_edge : do |edge|
-      edge.get 'AdCampaignGet' do |api|
-        api.has_param :fields, 'string'
-      end
-    end
 
   end
 end

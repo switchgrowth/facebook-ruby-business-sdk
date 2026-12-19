@@ -16,15 +16,8 @@ module FacebookAds
   class ProductCatalogDestinationItem < AdObject
 
     field :id, 'string'
-    has_no_get
     has_no_post
     has_no_delete
-
-    has_edge : do |edge|
-      edge.get 'ProductCatalogDestinationItemGet' do |api|
-        api.has_param :display_format, { enum: -> { ProductCatalogDestinationItemGet::DISPLAY_FORMAT }}
-      end
-    end
 
   end
 end
